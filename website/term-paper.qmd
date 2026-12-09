@@ -28,6 +28,7 @@ cfg <- read_course()
 - **Length:** at most **`r cfg$paper$max_words` words**, the limit set in the module catalogue.
   What counts, and the tolerance, are in @sec-grading.
 - **Deadline:** `r shown(cfg$paper$deadline)`.
+- **Submission:** via email to me, [`r cfg$course$email`](mailto:`r cfg$course$email`).
 - **Topic:** your own, on something the seminar covers. You pitch it in session
   `r cfg$blocks[[4]]$from` or `r cfg$blocks[[4]]$from + 1`.
   Individual consultation on the paper is by appointment.
