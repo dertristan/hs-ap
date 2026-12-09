@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # hs-ap -- the single source of truth for term-level constants.
 #
-# Read by:  website/index.qmd  ·  website/syllabus.qmd  ·  website/schedule.qmd
+# Read by:  website/index.qmd  ·  website/syllabus.qmd  ·  website/schedule.qmd  ·  website/term-paper.qmd
 # Change a value HERE, never in the consumers.
 #
 # PLACEHOLDER prints as an honest "to be announced" via shown() in
@@ -67,6 +67,90 @@ sessions:
 paper:
   deadline: 15 January, 23:59
   max_words: 7000
+  # Main text only. Up to max_words * (1 + word_tolerance) costs nothing.
+  word_tolerance: 0.10
+  # The university's template, as linked in qmir-2026-fall.
+  statutory_declaration_url: https://www.sowi.uni-mannheim.de/media/Fakultaeten/sowi/Dokumente/Studiengangsmanagement/Eigenstaendigkeitserklaerung_Statutory_Declaration.pdf
+  # The grading scheme, printed on website/term-paper.qmd (#sec-grading). Block totals are
+  # NOT typed: the page sums them from the criteria and fails to render unless
+  # the whole adds up to 100. Points only, deliberately no grade conversion table.
+  # The first five blocks are the magic five from session 5, then coherence,
+  # which is scored as one holistic judgement of the whole paper.
+  grading:
+    - name: "Introduction"
+      question: "Why is your question puzzling, important, or both, and where does the paper go from here?"
+      criteria:
+        - text: "A clearly stated research question"
+          points: 3
+        - text: "Why the question is puzzling, important, or both"
+          points: 4
+        - text: "A roadmap that previews every section, including the main finding"
+          points: 2
+    - name: "Theory"
+      question: "Do your expectations follow logically from the state of research and your own reasoning?"
+      criteria:
+        - text: "Engages the relevant literature rather than summarising it"
+          points: 4
+        - text: "An argument or mechanism of your own"
+          points: 5
+        - text: "Explicit hypotheses that follow from the argument and can be tested"
+          points: 5
+    - name: "Research design"
+      question: "Are your data, measurement and analysis well suited to the question and the hypotheses?"
+      criteria:
+        - text: "Data and case selection are justified"
+          points: 4
+        - text: "Measurement is justified, for instance which polarization measure and why"
+          points: 6
+        - text: "The analysis fits the hypotheses"
+          points: 5
+        - text: "Specific methodological and technical limits are stated, and nothing is overclaimed"
+          points: 4
+    - name: "Empirical analysis"
+      question: "Do the patterns in your results support or contradict your hypotheses, and why?"
+      criteria:
+        - text: "Results are reported correctly"
+          points: 5
+        - text: "Each result is tied back to a hypothesis, with the reasoning spelled out"
+          points: 8
+        - text: "Honest about uncertainty, robustness and alternative explanations"
+          points: 6
+    - name: "Conclusion"
+      question: "What contribution did the study attempt, and where are its limits?"
+      criteria:
+        - text: "A recap of the whole chain of argument"
+          points: 2
+        - text: "The contribution the study attempted to the literature"
+          points: 4
+        - text: "The general limits and boundaries of the argument"
+          points: 3
+    - name: "Coherence and overall impression"
+      question: "Does one red line run through the whole paper, from the question to the answer?"
+      criteria:
+        - text: "One holistic judgement of the paper as a whole: the conclusion answers the question the introduction asked, every section serves that argument, and the paper reads as one piece rather than as separate parts"
+          points: 5
+    - name: "Formalities"
+      question: "Does the paper look and read like a journal article?"
+      criteria:
+        - text: "Journal structure (title, abstract, numbered sections) and clear academic English"
+          points: 2
+        - text: "Tables and figures are numbered, captioned, referred to in the text, and of publishable quality"
+          points: 3
+        - text: "One consistent citation style in the text and the reference list"
+          points: 2
+        - text: "A signed declaration of AI use at the end of the paper"
+          points: 1
+        - text: "The main text stays within the word limit"
+          points: 2
+    - name: "Reproducibility"
+      question: "Can somebody else recompute every number, table and figure in the paper?"
+      criteria:
+        - text: "Every number, table and figure in the paper comes out of the code, nothing is pasted in by hand"
+          points: 6
+        - text: "The code runs from a clean start: data included or its source documented, no absolute paths, a short README"
+          points: 6
+        - text: "The code is readable and organised"
+          points: 3
 
 # The four teaching blocks. Session 1 sits outside them, because it introduces the
 # whole term. Consumed by website/schedule.qmd AND website/syllabus.qmd, so the

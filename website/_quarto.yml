@@ -31,6 +31,8 @@ website:
         href: syllabus.qmd
       - text: "Schedule"
         href: schedule.qmd
+      - text: "Term paper"
+        href: term-paper.qmd
   page-footer:
     left: |
       © 2026 Tristan Muno

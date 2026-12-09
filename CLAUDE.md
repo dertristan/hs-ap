@@ -12,9 +12,10 @@ The one exception sits outside the sessions: the term paper is empirical and is 
 code that reproduces its analysis, in any technology, so long as it runs from a script.
 Sessions do have a slide deck each, which is a short framing of the reading rather than a lecture.
 
-## Scope: three pages plus the decks
+## Scope: four pages plus the decks
 
-`website/index.qmd` (About), `website/syllabus.qmd`, `website/schedule.qmd`, and the decks in
+`website/index.qmd` (About), `website/syllabus.qmd`, `website/schedule.qmd`,
+`website/term-paper.qmd` (form, deadline, grading scheme, declarations), and the decks in
 `website/slides/`. That is the whole site. Do not add a glossary, an installation guide or a
 resources directory. The skeleton was deliberately cut down from
 `C:/R/teaching/qmir-2026-fall`, which has all of those and needs them.

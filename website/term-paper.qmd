@@ -1,0 +1,104 @@
+---
+title: "Term paper"
+toc: true
+toc-depth: 2
+---
+
+```{r}
+#| label: setup-term-paper
+#| echo: false
+#| message: false
+#| warning: false
+
+library(here) # project-root-relative paths
+library(yaml) # read course.yml
+
+# website/_quarto.yml is itself a project-root marker, so a bare here() would stop at
+# website/ rather than the repo root. i_am() anchors it explicitly. See STYLE.md section 4.
+here::i_am("website/term-paper.qmd")
+source(here("website", "_course-helpers.R"))
+
+cfg <- read_course()
+```
+
+## The essentials {#sec-essentials}
+
+- **Form:** an empirical written term paper (*schriftliche Hausarbeit*), plus the code that
+  reproduces its analysis.
+- **Length:** at most **`r cfg$paper$max_words` words**, the limit set in the module catalogue.
+  What counts, and the tolerance, are in @sec-grading.
+- **Deadline:** `r shown(cfg$paper$deadline)`.
+- **Topic:** your own, on something the seminar covers. You pitch it in session
+  `r cfg$blocks[[4]]$from` or `r cfg$blocks[[4]]$from + 1`.
+  Individual consultation on the paper is by appointment.
+
+## What a workable paper looks like {#sec-workable-paper}
+
+A workable paper takes a claim from the literature and confronts it with evidence you analyse
+yourself: it tests the claim against a case or a dataset it was not built on, re-analyses published
+data under a different measurement choice, or works out what two authors' rival definitions do to
+the same data.
+A summary of what several authors have said is not a term paper, and neither is an argument that
+never meets data.
+
+::: {.callout-important}
+**Every paper produces results, and somebody else has to be able to recompute them.**
+Hand in the script or the notebook that produced your numbers, tables and figures, together with
+the data or a link to where it comes from.
+Any technology is fine, R, Python, Stata or anything else, as long as the result comes out of a
+script that can be run again rather than out of clicks nobody can retrace.
+:::
+
+## Exam grading scheme {#sec-grading}
+
+The term paper is graded out of 100 points, so one point is one percentage point, and your result is reported in points.
+Most of the points follow the magic five from session 5: introduction, theory, research design, empirical analysis and conclusion.
+Above all, the paper is one argument, and every section is a smaller argument that serves it.
+So one further block judges the red line through the paper as a whole, rather than section by section.
+The last two blocks ask whether the paper looks like a journal article and whether somebody else can recompute its results.
+
+```{r}
+#| label: tbl-grading
+#| tbl-cap: "The term paper grading scheme. Each block opens with the question it asks and its points in bold, followed by its criteria. A block's points are the sum of its criteria. The first five blocks are the magic five."
+#| echo: false
+#| results: asis
+
+blocks <- grading_blocks(cfg)
+total <- sum(blocks$points)
+stopifnot(total == 100)
+
+cat("| Block | Criterion | Points |\n")
+cat("|:---|:---|---:|\n")
+for (i in seq_along(cfg$paper$grading)) {
+  b <- cfg$paper$grading[[i]]
+  cat(sprintf("| **%s** | *%s* | **%s** |\n", b$name, b$question, blocks$points[i]))
+  for (k in b$criteria) {
+    cat(sprintf("| | %s | %s |\n", k$text, k$points))
+  }
+}
+cat(sprintf("| **Total** | | **%s** |\n\n", total))
+```
+
+**Word limit.**
+The limit of `r cfg$paper$max_words` words applies to the main text only.
+The title page, the abstract, the reference list, table and figure captions, appendices and the two declarations do not count towards it.
+There is a tolerance of `r round(cfg$paper$word_tolerance * 100)` percent, so a main text of up to `r format(word_ceiling(cfg), big.mark = ",")` words costs nothing.
+A longer main text loses the word limit points under formalities, and nothing more.
+
+**Declarations.**
+Your paper ends with two signed declarations.
+
+**A declaration of AI use.**
+It lists which AI models you used, for which parts of the paper, and in what ways.
+If you used none, it says so.
+It counts under formalities.
+
+**A statutory declaration**, following the [university's template](`r cfg$paper$statutory_declaration_url`).
+It states that the paper is your own work.
+
+An electronic signature is sufficient for both.
+
+::: {.callout-important}
+**No signed statutory declaration, no grade.**
+A paper without it cannot be graded at all, whatever its points would have been.
+:::

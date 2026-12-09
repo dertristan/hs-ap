@@ -3,7 +3,7 @@
 Source of the seminar *Us and them: Identity and polarization in contemporary democracies*
 (Hauptseminar, B.A. Politikwissenschaft, University of Mannheim).
 
-The site has three pages: **About**, **Syllabus** and **Schedule**.
+The site has four pages: **About**, **Syllabus**, **Schedule** and **Term paper**.
 
 - **`course.yml`** is the single source of truth for everything term-level: dates, module
   entries, thresholds, the block structure, and the per-session topic, goals and readings.

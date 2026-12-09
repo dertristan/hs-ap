@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
-# Shared helpers for the site pages. Sourced by index.qmd, syllabus.qmd and
-# schedule.qmd:
+# Shared helpers for the site pages. Sourced by index.qmd, syllabus.qmd,
+# schedule.qmd and term-paper.qmd:
 #
 #     here::i_am("website/<page>.qmd")
 #     source(here("website", "_course-helpers.R"))
@@ -135,6 +135,24 @@ reading_entries <- function(cfg, i, which = c("core", "optional")) {
 # Just the BibTeX keys, for callers that only count or link them.
 readings_of <- function(cfg, i, which = c("core", "optional")) {
   vapply(reading_entries(cfg, i, which), function(e) e$key, character(1))
+}
+
+# --- term paper grading -------------------------------------------------------
+# One row per grading block. Points are summed from the criteria, never typed,
+# so a block total cannot disagree with its own criteria.
+grading_blocks <- function(cfg) {
+  blocks <- cfg$paper$grading %||% list()
+  data.frame(
+    name = vapply(blocks, function(b) b$name, character(1)),
+    question = vapply(blocks, function(b) b$question, character(1)),
+    points = vapply(blocks, function(b) sum(vapply(b$criteria, function(k) k$points, numeric(1))), numeric(1))
+  )
+}
+
+# The word count from which the word-limit points are lost.
+word_ceiling <- function(cfg) {
+  tol <- if (unset(cfg$paper$word_tolerance)) 0 else cfg$paper$word_tolerance
+  round(cfg$paper$max_words * (1 + tol))
 }
 
 `%||%` <- function(x, y) if (is.null(x)) y else x

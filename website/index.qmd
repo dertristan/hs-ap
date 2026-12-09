@@ -85,3 +85,4 @@ Individual consultation on the paper is by appointment.
 - **[Syllabus](syllabus.qmd)** for the full details: objectives, logistics, what is required of
   you, the policies, and what each session covers and asks you to read.
 - **[Schedule](schedule.qmd)** for the dates, the topics and the slides.
+- **[Term paper](term-paper.qmd)** for the form, the deadline and the grading scheme.

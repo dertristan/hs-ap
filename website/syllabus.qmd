@@ -136,28 +136,8 @@ The point is to get criticism while there is still time to act on it.
 
 #### Term paper, graded {#sec-term-paper}
 
-- **Form:** an empirical written term paper (*schriftliche Hausarbeit*), plus the code that
-  reproduces its analysis.
-- **Length:** at most **`r cfg$paper$max_words` words**, the limit set in the module catalogue.
-- **Deadline:** `r shown(cfg$paper$deadline)`.
-- **Topic:** your own, on something the seminar covers. You pitch it in session
-  `r cfg$blocks[[4]]$from` or `r cfg$blocks[[4]]$from + 1`.
-  Individual consultation on the paper is by appointment.
-
-A workable paper takes a claim from the literature and confronts it with evidence you analyse
-yourself: it tests the claim against a case or a dataset it was not built on, re-analyses published
-data under a different measurement choice, or works out what two authors' rival definitions do to
-the same data.
-A summary of what several authors have said is not a term paper, and neither is an argument that
-never meets data.
-
-::: {.callout-important}
-**Every paper produces results, and somebody else has to be able to recompute them.**
-Hand in the script or the notebook that produced your numbers, tables and figures, together with
-the data or a link to where it comes from.
-Any technology is fine, R, Python, Stata or anything else, as long as the result comes out of a
-script that can be run again rather than out of clicks nobody can retrace.
-:::
+The term paper carries the mark.
+Everything about it, the form, the deadline, the grading scheme and the declarations, is on the [Term paper](term-paper.qmd) page.
 
 ### Registration and withdrawal {#sec-registration}
 
@@ -245,8 +225,7 @@ checking whether an argument holds together, working on your English.
 Two conditions.
 
 **Declare it.**
-Your term paper carries a short note saying what you used and what you used it for.
-A sentence is enough.
+Your term paper ends with a signed declaration of AI use, listing which models you used, for which parts of the paper, and in what ways (see the [exam grading scheme](term-paper.qmd#sec-grading)).
 An undeclared use is a problem in a way that a declared one is not.
 
 **It does not make the argument.**
